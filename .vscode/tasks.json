@@ -1,0 +1,170 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Inspect port 8000 and Docker containers",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"netstat -ano | findstr LISTENING | findstr :8000 & docker ps --format \"table {{.Names}}\\t{{.Ports}}\""
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Inspect port 8000",
+			"type": "shell",
+			"command": "netstat.exe",
+			"args": [
+				"-ano"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Rebuild and verify API",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"\"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" compose up --build -d api && \"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" compose ps api && \"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" compose logs --tail=50 api\""
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Rebuild API container",
+			"type": "shell",
+			"command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+			"args": [
+				"compose",
+				"up",
+				"--build",
+				"-d",
+				"api"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Inspect Compose services",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"ps",
+				"-a"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Find Docker port users",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"ps",
+				"-a",
+				"--format",
+				"table {{.Names}}\\t{{.Status}}\\t{{.Ports}}"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Inspect port 8000 container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"inspect",
+				"objective_varahamihira",
+				"--format",
+				"{{json .Config}}"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Stop conflicting container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"stop",
+				"objective_varahamihira"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Start project stack",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"up",
+				"--build",
+				"-d"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check project containers",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"ps",
+				"-a"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify API and UI endpoints",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"--fail",
+				"--show-error",
+				"--max-time",
+				"10",
+				"http://localhost:8501/_stcore/health"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Check UI health from container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"ui",
+				"python",
+				"-c",
+				"import urllib.request; print(urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=5).status)"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
